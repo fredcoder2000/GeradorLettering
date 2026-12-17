@@ -1,30 +1,19 @@
+/* Tokens: vêm do RivatoolsTheme (v1/tokens.css). Aliases antigos usados nos estilos inline do index.html: */
+:root{ --panel:var(--s1); --field:var(--s1); --stage:#000; }
 /* Gerador de Lettering — estilos da interface, no mesmo visual do CorteCut (inspirado no site do GSAP):
    fundo quase preto, texto creme, verde elétrico, botões em pílula, cartões bem arredondados com borda fina.
    As cores e fontes do VÍDEO ficam no script.js (DEFAULTS/BRANDS); aqui é só a aparência da ferramenta. */
 
 /* Tokens copiados do CorteCut (css/style.css) para as duas ferramentas ficarem iguais. Tema único, escuro. */
-:root{
-  color-scheme:dark;
-  --bg:#0e100f; --s1:#151716; --s2:#1c1e1d; --s3:#252826; --line:rgba(255,252,225,.09); --line2:rgba(255,252,225,.16);
-  --fg:#fffce1; --muted:#a8a593; --dim:#6f6d62;
-  --green:#0ae448; --lilac:#9d95ff; --pink:#f7bdf8; --orange:#ff8709; --blue:#00bae2; --yellow:#ffe066; --red:#ff6b6b;
-  --accent:var(--green); --accent-fg:#0e100f;
-  --ok:var(--green); --warn:var(--orange); --err:var(--red);
-  /* nomes antigos, mantidos para estilos inline do index.html (ex.: accent-color:var(--accent)) */
-  --panel:var(--s1); --field:var(--s1); --stage:#000;
-  --r:22px; --r2:14px;
-  --font:"Inter Tight", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
-  --ease:cubic-bezier(.22,1,.36,1);
-}
+/* tokens: ver RivatoolsTheme v1/tokens.css */
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--font);padding:0 clamp(12px,2.2vw,28px) 28px;overflow-x:clip;
   padding-left:max(clamp(12px,2.2vw,28px),env(safe-area-inset-left,0px));padding-right:max(clamp(12px,2.2vw,28px),env(safe-area-inset-right,0px));
-  background-image:radial-gradient(1100px 480px at 85% -10%,rgba(10,228,72,.09),transparent 60%),radial-gradient(900px 420px at -10% 110%,rgba(157,149,255,.08),transparent 60%);background-attachment:fixed}
-a{color:var(--green)}
+  background-image:radial-gradient(1100px 480px at 85% -10%,rgba(var(--accent-rgb),.09),transparent 60%),radial-gradient(900px 420px at -10% 110%,rgba(157,149,255,.08),transparent 60%);background-attachment:fixed}
+a{color:var(--accent)}
 [hidden]{display:none!important}
-::selection{background:var(--green);color:#0e100f}
+::selection{background:var(--accent);color:var(--accent-fg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Layout: preview à esquerda (palco + linha do tempo + exportação), painel de parâmetros à direita; empilha no celular */
@@ -34,7 +23,7 @@ a{color:var(--green)}
 
 /* ---------- cabeçalho ---------- */
 header.top{grid-column:1/-1;position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 0;background:linear-gradient(var(--bg) 72%,transparent)}
-header.top:not(:has(.logo))::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:conic-gradient(from 200deg,var(--green),var(--blue),var(--lilac),var(--pink),var(--orange),var(--green));box-shadow:0 0 24px rgba(10,228,72,.35)}
+header.top:not(:has(.logo))::before{content:"";flex:none;width:28px;height:28px;border-radius:9px;background:conic-gradient(from 200deg,var(--accent),var(--blue),var(--lilac),var(--pink),var(--orange),var(--accent));box-shadow:0 0 24px rgba(var(--accent-rgb),.35)}
 header.top h1{font-size:clamp(18px,1.6vw,22px);font-weight:800;margin:0;letter-spacing:-.02em}
 header.top h1.logo{margin:0;line-height:0}header.top h1.logo img{height:40px;width:auto;display:block}
 @media (max-width:560px){header.top h1.logo img{height:30px}}
@@ -46,22 +35,22 @@ button,.btn{font:600 13.5px/1.1 var(--font);border-radius:999px;border:1px solid
   text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:background .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),color .2s,box-shadow .2s}
 button:hover,.btn:hover{border-color:var(--fg);transform:translateY(-1px)}
 button:active,.btn:active{transform:translateY(0)}
-button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-button.primary,.btn.primary{background:var(--green);border-color:var(--green);color:var(--accent-fg);font-weight:700}
-button.primary:hover,.btn.primary:hover{background:#3bff70;border-color:#3bff70;box-shadow:0 8px 28px rgba(10,228,72,.28)}
+button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.primary,.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:700}
+button.primary:hover,.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2);box-shadow:0 8px 28px rgba(var(--accent-rgb),.28)}
 button.seg,.btn.seg{padding:6px 12px;font-size:12.5px}
-button.seg[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:#0e100f}
+button.seg[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--accent-fg)}
 button:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none}
 input[type=text],input[type=number],select,textarea{font:14px var(--font);color:var(--fg);background:var(--s1);border:1px solid var(--line2);border-radius:12px;padding:9px 11px;width:100%;transition:border-color .2s}
-input[type=text]:hover,input[type=number]:hover,select:hover,textarea:hover{border-color:rgba(255,252,225,.3)}
-input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--green)}
+input[type=text]:hover,input[type=number]:hover,select:hover,textarea:hover{border-color:var(--line3)}
+input[type=text]:focus,input[type=number]:focus,select:focus,textarea:focus{border-color:var(--accent)}
 select option{background:var(--s2);color:var(--fg)}
 textarea{resize:vertical;min-height:86px;line-height:1.5}
 input[type=color]{width:100%;height:38px;border:1px solid var(--line2);border-radius:12px;background:var(--s1);padding:3px;cursor:pointer}
-input[type=range]{accent-color:var(--green);width:100%}
+input[type=range]{accent-color:var(--accent);width:100%}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .check,.f.check{display:flex;flex-direction:row;align-items:center;gap:8px;cursor:pointer}
-.check input{accent-color:var(--green);width:17px;height:17px;margin:0}
+.check input{accent-color:var(--accent);width:17px;height:17px;margin:0}
 .check label{color:var(--fg);font-size:13.5px;font-weight:500}
 .hint{font-size:12.5px;color:var(--muted);line-height:1.55;grid-column:1/-1;margin:0}
 
@@ -70,18 +59,18 @@ input[type=range]{accent-color:var(--green);width:100%}
 .stage{background:#000;border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;justify-content:center;align-items:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 /* o preview nunca passa de 70% da altura da janela; formatos verticais ficam menores só na tela */
 #view{max-width:100%;max-height:70vh;width:auto;height:auto;display:block;border-radius:8px}
-.timeline{background:linear-gradient(180deg,var(--s1),rgba(21,23,22,.85));border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.timeline{background:linear-gradient(180deg,var(--s1),rgba(21,22,29,.85));border:1px solid var(--line);border-radius:var(--r2);padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .timeline input[type=range]{flex:1 1 200px;min-width:0}
 .tc{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:12px;color:var(--muted);min-width:118px;text-align:right}
 .bgpick{display:flex;gap:6px;align-items:center;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 
 /* ---------- painéis (cartões) ---------- */
-.panel{background:linear-gradient(180deg,var(--s1),rgba(21,23,22,.85));border:1px solid var(--line);border-radius:var(--r);min-width:0;overflow:hidden}
+.panel{background:linear-gradient(180deg,var(--s1),rgba(21,22,29,.85));border:1px solid var(--line);border-radius:var(--r);min-width:0;overflow:hidden}
 details{border-bottom:1px solid var(--line)}
 details:last-of-type{border-bottom:0}
 summary{cursor:pointer;padding:14px 18px;font-weight:800;font-size:14px;letter-spacing:-.01em;list-style:none;display:flex;align-items:center;gap:10px;transition:background .2s}
 summary::-webkit-details-marker{display:none}
-summary:hover{background:rgba(255,252,225,.03)}
+summary:hover{background:rgba(236,236,255,.03)}
 /* setinha no lugar do +/−, igual às seções do CorteCut */
 summary::after{content:"";margin-left:auto;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;flex:none}
 details[open] summary::after{transform:rotate(45deg)}
@@ -98,21 +87,21 @@ details[open] summary::after{transform:rotate(45deg)}
 @media (max-width:640px){.export .btns{grid-template-columns:1fr}}
 .export .btns button.wide{grid-column:1/-1}
 .bar{height:6px;background:var(--s3);border-radius:999px;overflow:hidden}
-.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:999px;transition:width .15s}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--blue));border-radius:999px;transition:width .15s}
 #status{font-size:13px;color:var(--muted);min-height:1.3em;line-height:1.5}
 #status.ok{color:var(--ok)} #status.warn{color:var(--warn)} #status.err{color:var(--err)}
 
 /* ---------- identidade (KV) ---------- */
-.brandbar{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(180deg,var(--s1),rgba(21,23,22,.85));border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
+.brandbar{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(180deg,var(--s1),rgba(21,22,29,.85));border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px}
 .brandbar>span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
 .brandbar button{display:inline-flex;align-items:center;gap:8px}
-.brandbar button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:#0e100f}
+.brandbar button[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--accent-fg)}
 .brandbar .chip{display:inline-flex}
-.brandbar .chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,252,225,.25)}
+.brandbar .chip i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(236,236,255,.25)}
 .brandbar .chip i+i{margin-left:-5px}
 @media (max-width:640px){.brandbar{border-radius:var(--r2);padding:10px 12px}}
 .presets{display:flex;gap:6px;flex-wrap:wrap;grid-column:1/-1}
-.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(255,252,225,.25)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1px solid rgba(236,236,255,.25)}
 
 /* ---------- últimos letterings (histórico) ---------- */
 .history-wrap{border-top:1px solid var(--line);padding:14px 18px 18px}
