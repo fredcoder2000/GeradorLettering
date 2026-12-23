@@ -1,7 +1,6 @@
-/* RivatoolsTheme v2 — tokens
-   Visual original do CorteCut (inspirado no GSAP): fundo quase preto, texto creme, verde elétrico,
-   botões em pílula, cartões bem arredondados com borda fina e uma cor viva para cada tipo de item.
-   A versão roxo/verde-água anterior está no histórico do git (commit 422b331). */
+/* Tema — tokens (cores, fontes e raios da interface)
+   Fundo quase preto, texto creme, verde elétrico,
+   botões em pílula, cartões bem arredondados com borda fina e uma cor viva para cada tipo de item. */
 :root{
   color-scheme:dark;
 
